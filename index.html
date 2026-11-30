@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1224">
+  <title>The Hire Feed | Latest Job Updates</title>
+  <meta name="description" content="Discover the latest fresher jobs, internships and career opportunities.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><span class="brand-mark">HF</span><span>The Hire Feed<small>JOBS • INTERNSHIPS • CAREERS</small></span></a>
+  <a class="header-link" href="#jobs">Explore jobs <span>↗</span></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="live-dot"></span> YOUR DAILY CAREER UPDATE</div>
+    <h1>Find your next<br><span>opportunity.</span></h1>
+    <p>Fresh job openings, internships and career updates — all in one place.</p>
+    <a class="primary-button" href="#jobs">Explore latest jobs <span>↓</span></a>
+    <div class="hero-note">Free job updates · Easy access · Apply directly</div>
+  </section>
+  <section class="jobs-section" id="jobs">
+    <div class="section-heading"><div><div class="eyebrow">UPDATED REGULARLY</div><h2>Latest opportunities</h2></div><div id="job-count" class="count-pill">Loading…</div></div>
+    <div id="jobs-container"><div class="loading-card">Loading the latest opportunities…</div></div>
+    <div id="empty-state" class="empty-state" hidden>No jobs have been posted yet. Please check again soon.</div>
+    <div id="error-state" class="empty-state" hidden>We couldn't load jobs right now. Please refresh the page.</div>
+  </section>
+</main>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark">HF</span><span>The Hire Feed<small>YOUR NEXT STEP STARTS HERE</small></span></a><span>Job information is shared for awareness. Always verify details on the employer's official application page.</span></footer>
+<script src="app.js"></script>
+</body></html>
