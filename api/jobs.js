@@ -102,6 +102,7 @@ async function saveJobs(jobs, sha, message) {
   await github(c.JOBS_FILE_PATH, 'PUT', payload);
 }
 
+// UPDATED IMAGE UPLOAD FUNCTION
 async function uploadImage(dataUrl, jobId) {
   const c = config();
 
@@ -116,22 +117,38 @@ async function uploadImage(dataUrl, jobId) {
   }
 
   const extension = match[1] === 'jpeg' ? 'jpg' : match[1];
-
   const buffer = Buffer.from(match[2], 'base64');
 
   if (buffer.length > 1500000) {
-    throw Error('Image is too large. Please use an image under 1.5 MB.');
+    throw Error('Image is too large. Use an image under 1.5 MB.');
   }
 
   const path = `uploads/jobs/${jobId}.${extension}`;
 
-  await github(path, 'PUT', {
+  let existingSha;
+
+  try {
+    const existing = await github(path);
+    existingSha = existing.sha;
+  } catch (e) {
+    if (e.status !== 404) {
+      throw e;
+    }
+  }
+
+  const payload = {
     message: `Upload job image: ${jobId}`,
     content: buffer.toString('base64'),
     branch: c.GITHUB_BRANCH
-  });
+  };
 
-  return `https://raw.githubusercontent.com/${c.GITHUB_OWNER}/${c.GITHUB_REPO}/${c.GITHUB_BRANCH}/${path}`;
+  if (existingSha) {
+    payload.sha = existingSha;
+  }
+
+  await github(path, 'PUT', payload);
+
+  return `https://raw.githubusercontent.com/${c.GITHUB_OWNER}/${c.GITHUB_REPO}/${c.GITHUB_BRANCH}/${path}?v=${Date.now()}`;
 }
 
 function validAuth(req, c) {
@@ -155,11 +172,14 @@ module.exports = async function handler(req, res) {
     }
 
     if (!validAuth(req, c)) {
-      return send(res, 401, { error: 'Unauthorized. Check your admin key.' });
+      return send(res, 401, {
+        error: 'Unauthorized. Check your admin key.'
+      });
     }
 
     const data = await getJobs();
     const jobs = data.jobs;
+
     const body = req.body && typeof req.body === 'object'
       ? req.body
       : {};
@@ -178,6 +198,7 @@ module.exports = async function handler(req, res) {
       }
 
       const payload = { ...body };
+
       delete payload.imageData;
       delete payload.imageName;
 
@@ -198,7 +219,11 @@ module.exports = async function handler(req, res) {
 
         jobs.push(job);
 
-        await saveJobs(jobs, data.sha, `Add job: ${job.role}`);
+        await saveJobs(
+          jobs,
+          data.sha,
+          `Add job: ${job.role}`
+        );
 
         return send(res, 201, { job });
       }
@@ -239,12 +264,18 @@ module.exports = async function handler(req, res) {
         return send(res, 404, { error: 'Job not found.' });
       }
 
-      await saveJobs(updated, data.sha, 'Delete job post');
+      await saveJobs(
+        updated,
+        data.sha,
+        'Delete job post'
+      );
 
       return send(res, 200, { success: true });
     }
 
-    return send(res, 405, { error: 'Method not allowed.' });
+    return send(res, 405, {
+      error: 'Method not allowed.'
+    });
 
   } catch (e) {
     return send(
