@@ -1,12 +1,142 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | The Hire Feed</title><link rel="stylesheet" href="admin.css"></head><body><header><a href="/" class="brand"><b>HF</b>The Hire Feed <span>ADMIN</span></a><a href="/">View website ↗</a></header><main><div class="intro"><div class="kicker">CONTENT MANAGEMENT</div><h1>Manage job posts</h1><p>Add, update or remove opportunities shown on your public website.</p></div>
-<section id="login-panel" class="panel"><h2>Admin access</h2><p>Enter your private admin key to continue.</p><form id="login-form"><input id="admin-key" type="password" placeholder="Enter admin key" required autocomplete="current-password"><button>Unlock admin</button></form><div id="login-error" class="error"></div></section>
-<div id="dashboard" hidden><section class="panel"><div class="panel-head"><div><h2 id="form-title">Add a job</h2><p>Posting date is assigned automatically when you save.</p></div><button id="logout" class="secondary">Lock admin</button></div>
-<form id="job-form"><input type="hidden" id="job-id"><div class="form-grid">
-<label>Company name *<input id="company" required maxlength="100"></label><label>Job role *<input id="role" required maxlength="140"></label>
-<label>Category<select id="category"><option>Software Engineering</option><option>IT / Support</option><option>Non-IT</option><option>Data / Analytics</option><option>Sales / BDA</option><option>Internship</option><option>Government</option><option>Other</option></select></label>
-<label>Job type<select id="jobType"><option>Full-Time</option><option>Internship</option><option>Part-Time</option><option>Contract</option><option>Work From Home</option></select></label>
-<label>Qualification<input id="qualification" placeholder="e.g. B.E./B.Tech/BCA"></label><label>Eligible batches<input id="batches" placeholder="e.g. 2024–2027"></label>
-<label>Salary / stipend<input id="salary" placeholder="e.g. ₹3–5 LPA"></label><label>Location<input id="location" placeholder="e.g. Hyderabad / Remote"></label>
-<label>Last date<input id="lastDate" placeholder="e.g. 15 December 2026"></label><label>Application link *<input id="applyLink" type="url" placeholder="https://..." required></label>
-</div><div class="actions"><button id="save-button">Publish job</button><button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button></div><div id="form-message" role="status"></div></form></section>
-<section class="panel"><div class="panel-head"><div><h2>Published jobs</h2><p>Edit or delete a job at any time.</p></div><span id="total" class="badge">0 jobs</span></div><div id="job-list" class="job-list">Loading…</div></section></div></main><script src="admin.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | The Hire Feed</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+<header>
+<a href="/" class="brand"><b>HF</b>The Hire Feed <span>ADMIN</span></a>
+<a href="/">View website ↗</a>
+</header>
+
+<main>
+<div class="intro">
+<div class="kicker">CONTENT MANAGEMENT</div>
+<h1>Manage job posts</h1>
+<p>Add, update or remove opportunities shown on your public website.</p>
+</div>
+
+<section id="login-panel" class="panel">
+<h2>Admin access</h2>
+<p>Enter your private admin key to continue.</p>
+<form id="login-form">
+<input id="admin-key" type="password" placeholder="Enter admin key" required autocomplete="current-password">
+<button>Unlock admin</button>
+</form>
+<div id="login-error" class="error"></div>
+</section>
+
+<div id="dashboard" hidden>
+
+<section class="panel">
+<div class="panel-head">
+<div>
+<h2 id="form-title">Add a job</h2>
+<p>Posting date is assigned automatically when you save.</p>
+</div>
+<button id="logout" class="secondary">Lock admin</button>
+</div>
+
+<form id="job-form">
+<input type="hidden" id="job-id">
+
+<div class="form-grid">
+
+<label>Company name *
+<input id="company" required maxlength="100">
+</label>
+
+<label>Job role *
+<input id="role" required maxlength="140">
+</label>
+
+<label>Category
+<select id="category">
+<option>Software Engineering</option>
+<option>IT / Support</option>
+<option>Non-IT</option>
+<option>Data / Analytics</option>
+<option>Sales / BDA</option>
+<option>Internship</option>
+<option>Government</option>
+<option>Other</option>
+</select>
+</label>
+
+<label>Job type
+<select id="jobType">
+<option>Full-Time</option>
+<option>Internship</option>
+<option>Part-Time</option>
+<option>Contract</option>
+<option>Work From Home</option>
+</select>
+</label>
+
+<label>Qualification
+<input id="qualification" placeholder="e.g. B.E./B.Tech/BCA">
+</label>
+
+<label>Eligible batches
+<input id="batches" placeholder="e.g. 2024–2027">
+</label>
+
+<label>Salary / stipend
+<input id="salary" placeholder="e.g. ₹3–5 LPA">
+</label>
+
+<label>Location
+<input id="location" placeholder="e.g. Hyderabad / Remote">
+</label>
+
+<label>Last date
+<input id="lastDate" placeholder="e.g. 15 December 2026">
+</label>
+
+<label>Application link *
+<input id="applyLink" type="url" placeholder="https://..." required>
+</label>
+
+<label class="image-field">
+Job Image (JPG, PNG or WebP)
+<input id="job-image" type="file" accept="image/jpeg,image/png,image/webp">
+<small>Select a photo from your phone or computer. Maximum size: 1.5 MB.</small>
+</label>
+
+<div id="image-preview-container" hidden>
+<p>Image preview:</p>
+<img id="image-preview" alt="Job image preview" style="max-width:200px;max-height:160px;object-fit:contain;border-radius:10px;">
+</div>
+
+</div>
+
+<div class="actions">
+<button id="save-button">Publish job</button>
+<button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button>
+</div>
+
+<div id="form-message" role="status"></div>
+</form>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<div>
+<h2>Published jobs</h2>
+<p>Edit or delete a job at any time.</p>
+</div>
+<span id="total" class="badge">0 jobs</span>
+</div>
+<div id="job-list" class="job-list">Loading…</div>
+</section>
+
+</div>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
